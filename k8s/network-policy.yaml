@@ -1,0 +1,105 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: app-server-policy
+  namespace: server-sorcery
+spec:
+  podSelector:
+    matchLabels:
+      app: app-server
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  # Allow traffic from web servers only
+  - from:
+    - podSelector:
+        matchLabels:
+          app: web-server
+    ports:
+    - protocol: TCP
+      port: 8080
+  # Allow SSH from devops pods (if needed)
+  - from:
+    - podSelector:
+        matchLabels:
+          role: devops
+    ports:
+    - protocol: TCP
+      port: 22
+  egress:
+  # Allow DNS queries
+  - to:
+    - namespaceSelector: {}
+    ports:
+    - protocol: UDP
+      port: 53
+  # Allow outbound HTTP/HTTPS
+  - to:
+    - namespaceSelector: {}
+    ports:
+    - protocol: TCP
+      port: 80
+    - protocol: TCP
+      port: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-server-policy
+  namespace: server-sorcery
+spec:
+  podSelector:
+    matchLabels:
+      app: web-server
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  # Allow traffic from anywhere on HTTP port
+  - from:
+    - namespaceSelector: {}
+    ports:
+    - protocol: TCP
+      port: 80
+  # Allow SSH from devops pods
+  - from:
+    - podSelector:
+        matchLabels:
+          role: devops
+    ports:
+    - protocol: TCP
+      port: 22
+  egress:
+  # Allow DNS queries
+  - to:
+    - namespaceSelector: {}
+    ports:
+    - protocol: UDP
+      port: 53
+  # Allow connections to app-server
+  - to:
+    - podSelector:
+        matchLabels:
+          app: app-server
+    ports:
+    - protocol: TCP
+      port: 8080
+  # Allow outbound HTTP/HTTPS
+  - to:
+    - namespaceSelector: {}
+    ports:
+    - protocol: TCP
+      port: 80
+    - protocol: TCP
+      port: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: server-sorcery
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
