@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Sorcery 101</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .status {
+            text-align: center;
+            font-size: 1.2em;
+            margin: 20px 0;
+        }
+        .api-test {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        #result {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            min-height: 50px;
+            font-family: monospace;
+        }
+        .features {
+            margin-top: 30px;
+        }
+        .feature {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧙‍♂️ Server Sorcery 101</h1>
+        <div class="status">
+            <p>✨ Kubernetes Infrastructure is Running! ✨</p>
+            <p>Web Server: <strong>NGINX</strong> | App Server: <strong>Flask</strong></p>
+        </div>
+        
+        <div class="api-test">
+            <h2>API Test</h2>
+            <p>Test communication between Web Server and App Server:</p>
+            <button onclick="testAPI()">Test /api/data</button>
+            <button onclick="testHealth()">Test /api/health</button>
+            <div id="result"></div>
+        </div>
+        
+        <div class="features">
+            <h2>Architecture Features</h2>
+            <div class="feature">
+                <strong>🔐 Security:</strong> Network Policies, RBAC, Non-root containers, Fail2Ban
+            </div>
+            <div class="feature">
+                <strong>📊 Monitoring:</strong> Prometheus metrics, Grafana dashboards
+            </div>
+            <div class="feature">
+                <strong>⚖️ Load Balancing:</strong> NGINX Ingress Controller
+            </div>
+            <div class="feature">
+                <strong>🚀 High Availability:</strong> Multiple web server replicas
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Loading...';
+            try {
+                const response = await fetch('/api/data');
+                const data = await response.json();
+                result.innerHTML = '<strong>Success!</strong><br>' + JSON.stringify(data, null, 2);
+            } catch (error) {
+                result.innerHTML = '<strong>Error:</strong> ' + error.message;
+            }
+        }
+        
+        async function testHealth() {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Loading...';
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                result.innerHTML = '<strong>Success!</strong><br>' + JSON.stringify(data, null, 2);
+            } catch (error) {
+                result.innerHTML = '<strong>Error:</strong> ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

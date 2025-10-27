@@ -25,8 +25,8 @@ spec:
         fsGroup: 101
       containers:
       - name: web-server
-        image: localhost:5000/web-server:latest
-        imagePullPolicy: IfNotPresent
+        image: web-server:latest
+        imagePullPolicy: Never
         ports:
         - containerPort: 80
           name: http
@@ -66,7 +66,6 @@ spec:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: false
           runAsNonRoot: true
-          runAsUser: 101
           capabilities:
             drop:
             - ALL

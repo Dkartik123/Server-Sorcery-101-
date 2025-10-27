@@ -1,0 +1,89 @@
+# Git ignore file for Server Sorcery 101
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Kubernetes temporary files
+*.tmp
+*.bak
+*.orig
+
+# Secrets and credentials (NEVER commit these!)
+*.key
+*.pem
+*.crt
+*.cert
+*.p12
+*.pfx
+*-secret.yaml
+*-secrets.yaml
+.env
+.env.local
+
+# Docker build cache
+.dockerignore.tmp
+
+# Logs
+*.log
+logs/
+*.out
+
+# Backup files
+backup/
+*.backup
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Kubernetes debug files
+debug-*.yaml
+
+# Helm charts (if you add them later)
+charts/
+*.tgz
+
+# Terraform state (if you add IaC)
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Node modules (if you add JS tooling)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+dist/
+build/
+out/
+
+# Test results
+test-results/
+coverage/
+.pytest_cache/
+
+# Local development
+.local/
+local-*.yaml
