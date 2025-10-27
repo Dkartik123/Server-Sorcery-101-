@@ -20,6 +20,8 @@ def health():
         'version': '1.0.0'
     })
 
+# Single health endpoint only at /health (NGINX maps /api/health to this upstream path)
+
 @app.route('/api/data')
 def api_data():
     return jsonify({
